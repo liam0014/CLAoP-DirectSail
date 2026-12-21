@@ -31,6 +31,7 @@
 #find
 void BI_Frame()
 {
+	AoP_SeaMarkerUpdate();
 	bool bYesUpdateCommand = false;
 #replacewith
 void BI_Frame()
@@ -38,6 +39,7 @@ void BI_Frame()
 	string sDirectSailWatchmanTarget;
 	string sDirectSailWatchmanPath;
 	aref rDirectSailWatchmanTarget;
+	AoP_SeaMarkerUpdate();
 	bool bYesUpdateCommand = false;
 
 	// dirSailEnc is the authoritative marker that a persistent world-map

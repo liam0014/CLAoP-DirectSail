@@ -242,7 +242,7 @@ extern void evtDirSail(aref rRawG, aref encDataForS, int iNumMerchantS, int iNum
 #endreplace
 
 #find
-	seaLoginToSea.imageName = "loading\sea_0" + rand(2) + ".tga";
+	seaLoginToSea.imageName = wdmLoginToSea.imageName;
 #replacewith
 	seaLoginToSea.imageName = GetLoadingImage_Sea();
 #endreplace
@@ -1682,12 +1682,6 @@ void CheckIslandChange()
 #endreplace
 
 #find
-		string imageName = "loading\sea_0" + rand(2) + ".tga";
-#replacewith
-		string imageName = GetLoadingImage_Sea();
-#endreplace
-
-#find
         if(isStorm) 
 		{
             if(distStorm <= DIR_SAIL_STORM_DIST_REL) 
@@ -1871,4 +1865,21 @@ void CheckIslandChange()
 		trace("DS ZONE TRANSITION: from=" + sIslandNow +
 			  " to=" + sNewIslandId +
 			  " player=" + RTplayerShipX + "," + RTplayerShipZ);
+#endreplace
+
+#find
+	float 			distance, iBearing, offShip, shipAY, iX, iZ;
+#replacewith
+	float 			distance, iX, iZ;
+#endreplace
+
+#find
+	string 			islandTemp;
+    shipAY 			= stf(pchar.Ship.Ang.y);
+	
+	for (int inum = 0; inum <= iNumIslands; inum++ )
+#replacewith
+	string 			islandTemp;
+	
+	for (int inum = 0; inum <= iNumIslands; inum++ )
 #endreplace

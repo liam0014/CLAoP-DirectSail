@@ -83,28 +83,21 @@ void UpdatePlayerPaperMapMarker(string sMapID)
 	}
 	else
 	{
-		// map_2.tga: calibrated against its printed port positions.
-		//
-		// The paper chart is not a perfectly linear projection of the
-		// world-map coordinate system, so use a small quadratic transform.
-		fWorldX2 = fWorldX * fWorldX;
-		fWorldZ2 = fWorldZ * fWorldZ;
-		fWorldXZ = fWorldX * fWorldZ;
-
-		fImageX = 512.1996 + (0.3581936 * fWorldX) + (0.0040861 * fWorldZ) + (0.0000042663 * fWorldX2) - (0.0000129460 * fWorldXZ) - (0.0000131876 * fWorldZ2);
-
-		fImageY = 503.1205 + (0.0046319 * fWorldX) - (0.4660933 * fWorldZ) + (0.0000031203 * fWorldX2) - (0.0000049649 * fWorldXZ) + (0.0000003682 * fWorldZ2);
+		// 1.2.5 linear fit estimated from Havana, Jamaica, Curaçao, and Bermuda - not built using raw image, so may be slightly innaccurate.
+		fImageX = 501.532 + (0.4785 * fWorldX) - (0.0014 * fWorldZ);
+		fImageY = 533.197 - (0.0134 * fWorldX) - (0.4550 * fWorldZ);
 	}
 
+	trace("DS MAP MARKER CHECK: sMapID: " + sMapID + " bSeaActive: " + bSeaActive +" fWorldX: " + fWorldX +" fWorldZ: " + fWorldZ + " fImageX: " + fImageX + " fImageY: " + fImageY + " fScreenX: " + fScreenX + " fScreenY: " + fScreenY)
 	// Outside the paper-map texture: do not draw.
 	if(fImageX < 0.0 || fImageX > 1024.0 || fImageY < 0.0 || fImageY > 1024.0)
 	{
 		return;
 	}
 
-	// 1024x1024 source texture -> MAPS_PICTURE rectangle 7,60,607,570.
-	fScreenX = 7.0 + (fImageX * 600.0 / 1024.0);
-	fScreenY = 60.0 + (fImageY * 510.0 / 1024.0);
+	// 1024x1024 source texture -> 1.2.5 MAPS_PICTURE rectangle 252,108,1332,1026 (1080x918).
+	fScreenX = 252.0 + (fImageX * 1080.0 / 1024.0);
+	fScreenY = 108.0 + (fImageY * 918.0 / 1024.0);
 
 	if(sMapID == "Map_Best")
 	{
@@ -134,6 +127,7 @@ void UpdatePlayerPaperMapMarker(string sMapID)
 			GameInterface.strings.PaperMapMarkerNormal = "+";
 		}
 	}
+	trace("DS MAP MARKER CHECK2: sIsland: " + sIsland + " fScale: " + fScale + " pchar.Ship.Pos.x/z: " + pchar.Ship.Pos.x + " " + pchar.Ship.Pos.z + " worldMap.zeroX/Z: " + worldMap.zeroX + " " + worldMap.zeroZ + " fWorldX: " + fWorldX + " fWorldZ: " + fWorldZ + " fImageX: " + fImageX + " fImageY: " + fImageY + " makeint(fScreenX): " + makeint(fScreenX) + " makeint(fScreenY): " + makeint(fScreenY))
 }
 
 void InitInterface(string iniName)
