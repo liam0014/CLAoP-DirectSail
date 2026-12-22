@@ -22,8 +22,6 @@ Download the latest repository files and copy the contents of the `DirectSail` f
 
 Allow the updated files to overwrite the Workshop version.
 
-If you are still using **game version 1.1.2**, download the [1.1.2 branch](https://github.com/liam0014/CLAoP-DirectSail/tree/1.1.2) instead.
-
 No new game is required.
 
 ## Features
