@@ -84,8 +84,8 @@ void UpdatePlayerPaperMapMarker(string sMapID)
 	else
 	{
 		// 1.2.5 linear fit estimated from Havana, Jamaica, Curaçao, and Bermuda - not built using raw image, so may be slightly innaccurate.
-		fImageX = 501.532 + (0.4785 * fWorldX) - (0.0014 * fWorldZ);
-		fImageY = 533.197 - (0.0134 * fWorldX) - (0.4550 * fWorldZ);
+		fImageX = 509.5 + (0.3530 * fWorldX) + (0.0030 * fWorldZ);
+		fImageY = 505.0 + (0.0020 * fWorldX) - (0.4720 * fWorldZ);
 	}
 
 	trace("DS MAP MARKER CHECK: sMapID: " + sMapID + " bSeaActive: " + bSeaActive +" fWorldX: " + fWorldX +" fWorldZ: " + fWorldZ + " fImageX: " + fImageX + " fImageY: " + fImageY + " fScreenX: " + fScreenX + " fScreenY: " + fScreenY)
