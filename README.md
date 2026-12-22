@@ -1,20 +1,18 @@
 # Caribbean Legend: Age of Pirates — Direct Sail
 
-**Current target: Caribbean Legend: Age of Pirates 1.2**
+**Current target: Caribbean Legend: Age of Pirates 1.2.5**
 
 Direct Sail restores and expands the game's dormant real-time island-to-island sailing system.
 
 Instead of travelling through the global map, you can sail directly between islands in the normal sea environment. Direct Sail preserves your position and heading as you cross between sea areas and integrates world-map encounters, roaming quest ships, storms and other strategic-map systems into the journey.
 
-> **Version 1.2 status**
+> **Version 1.2.5 status**
 >
-> The current GitHub and Steam Workshop versions target the official release of **Caribbean Legend: Age of Pirates 1.2**.
+> The current GitHub and Steam Workshop versions target the official release of **Caribbean Legend: Age of Pirates 1.2.5**.
 >
-> Direct Sail's source patches and world-map integration have been reviewed against the final 1.2 game scripts and runtime-tested on the official 1.2 release. 
+> Direct Sail's source patches and world-map integration have been reviewed against the final 1.2 game scripts and runtime-tested on the 19th Dec beta 1.2.5 release. Only the testing of map marker location and island transition has been tested. other features such as storm generation and encounters, other fleet generation, have not been tested.
 >
 > Direct Sail was developed and tested with the **Sea Dogs** DLC installed. The newer **Buccaneers** DLC has **not** been used during development or compatibility testing; see [Buccaneers DLC compatibility](#buccaneers-dlc-compatibility).
->
-> If you are still using **Caribbean Legend: Age of Pirates 1.1.2**, use the dedicated [1.1.2 branch](https://github.com/liam0014/CLAoP-DirectSail/tree/1.1.2) instead of the current 1.2 build.
 
 ## Installation
 
